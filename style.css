@@ -1061,6 +1061,38 @@ button, input, textarea {
   border-radius: 4px;
 }
 
+/* Fallback Stats Card Style */
+.stats-fallback-card {
+  text-align: center;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+}
+
+.fallback-icon {
+  font-size: 2.2rem;
+  margin-bottom: 4px;
+}
+
+.stats-fallback-card h4 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+
+.stats-fallback-card p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  max-width: 265px;
+}
+
 .github-link-wrapper {
   margin-top: 30px;
   display: flex;

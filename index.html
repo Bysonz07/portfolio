@@ -13,6 +13,43 @@
   
   <!-- CSS Stylesheet -->
   <link rel="stylesheet" href="style.css">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='25' fill='%230d1117'/%3E%3Ctext x='50%25' y='68%25' font-size='50' font-family='system-ui, sans-serif' font-weight='bold' fill='%2300f0ff' text-anchor='middle'%3EDN%3C/text%3E%3C/svg%3E">
+
+  <!-- Inline Stats Image Fail Handler -->
+  <script>
+    function handleStatsError(img) {
+      if (!img.dataset.triedMirror) {
+        img.dataset.triedMirror = "true";
+        const currentSrc = img.src;
+        const mirrorSrc = currentSrc.replace("github-readme-stats.vercel.app", "github-readme-stats-git-master-anuraghazra.vercel.app");
+        img.src = mirrorSrc;
+      } else {
+        const container = img.parentElement;
+        img.style.display = 'none';
+        
+        if (img.id === 'github-stats-img') {
+          container.innerHTML = `
+            <div class="stats-fallback-card">
+              <div class="fallback-icon">📊</div>
+              <h4>GitHub Profile Stats</h4>
+              <p>Widget rate-limited by GitHub. Click below to view my active repositories and contributions.</p>
+              <a href="https://github.com/bysonz07" target="_blank" class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem; margin-top: 8px;">View Profile</a>
+            </div>
+          `;
+        } else {
+          container.innerHTML = `
+            <div class="stats-fallback-card">
+              <div class="fallback-icon">💻</div>
+              <h4>Core Languages</h4>
+              <p>Kotlin, Swift, TypeScript, Java, Go, Python, and JavaScript.</p>
+            </div>
+          `;
+        }
+      }
+    }
+  </script>
 </head>
 <body>
 
@@ -508,12 +545,12 @@
             <div class="github-stats-grid">
               <!-- Readme Stats Widget -->
               <div class="stats-widget">
-                <img id="github-stats-img" alt="Bysonz07's GitHub Stats" src="https://github-readme-stats.vercel.app/api?username=bysonz07&show_icons=true&hide_border=true&title_color=6366f1&icon_color=06b6d4&text_color=f3f4f6&bg_color=111827">
+                <img id="github-stats-img" alt="Bysonz07's GitHub Stats" src="https://github-readme-stats.vercel.app/api?username=bysonz07&show_icons=true&hide_border=true&title_color=6366f1&icon_color=06b6d4&text_color=f3f4f6&bg_color=111827" onerror="handleStatsError(this)">
               </div>
               
               <!-- Top Languages Widget -->
               <div class="stats-widget">
-                <img id="github-langs-img" alt="Bysonz07's Top Languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=bysonz07&layout=compact&hide_border=true&title_color=6366f1&text_color=f3f4f6&bg_color=111827">
+                <img id="github-langs-img" alt="Bysonz07's Top Languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=bysonz07&layout=compact&hide_border=true&title_color=6366f1&text_color=f3f4f6&bg_color=111827" onerror="handleStatsError(this)">
               </div>
             </div>
             
